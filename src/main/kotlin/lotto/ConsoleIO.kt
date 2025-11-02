@@ -10,7 +10,7 @@ object ConsoleIO {
         read("당첨 번호를 입력해 주세요.") { InputValidator.winNumbersInput(it) }
 
     fun readBonusNumber(winNumbers: List<Int>): Int =
-        ConsoleIO.read("보너스 번호를 입력해 주세요.") { InputValidator.bonusNumberInput(it, winNumbers) }
+        read("보너스 번호를 입력해 주세요.") { InputValidator.bonusNumberInput(it, winNumbers) }
 
     private fun <T> read(prompt: String, validator: (String) -> T): T {
         while (true) {
@@ -28,5 +28,15 @@ object ConsoleIO {
 
         lottos.forEach { println(it) }
         println()
+    }
+
+    fun printResult(game: LottoGame) {
+        println("\n당첨 통계\n---")
+
+        LottoRank.entries.filter { it != LottoRank.NOTHING }.reversed()
+            .forEach { println("${it.desc} - ${game.rankCount[it] ?: 0}개") }
+
+        val rate = ProfitCalculator.calculate(game.rankCount, game.lottos.size)
+        println("총 수익률은 ${"%.1f".format(rate)}%입니다.")
     }
 }

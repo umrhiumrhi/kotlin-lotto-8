@@ -13,4 +13,5 @@ fun main() {
     val bonus = ConsoleIO.readBonusNumber(winNumbers)
 
     val game = LottoGame(lottos, Lotto(winNumbers), bonus)
+    ConsoleIO.printResult(game)
 }
