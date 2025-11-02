@@ -26,4 +26,15 @@ object InputValidator {
 
         return winNumbers
     }
+
+    fun bonusNumberInput(input: String, winNumbers: List<Int>): Int {
+        val bonus = input.toIntOrNull() ?: throw IllegalArgumentException("[ERROR] 숫자를 입력해 주세요.")
+
+        require(bonus in Lotto.MIN_NUMBER..Lotto.MAX_NUMBER) {
+            ExceptionMessage.NOT_IN_RANGE
+        }
+        require(bonus !in winNumbers) { ExceptionMessage.DUPLICATE_BONUS_NUMBER }
+
+        return bonus
+    }
 }

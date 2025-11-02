@@ -9,4 +9,5 @@ object ExceptionMessage {
         "[ERROR] ${Lotto.MIN_NUMBER}~${Lotto.MAX_NUMBER} 범위의 숫자만 입력이 가능합니다."
     const val NOT_VALID_WIN_NUMBER =
         "[ERROR] 정확히 ${Lotto.NUMBER_COUNT}개의 숫자를 ','로 구분해 입력해 주세요."
+    const val DUPLICATE_BONUS_NUMBER = "[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다."
 }
