@@ -3,5 +3,8 @@ package lotto
 object ExceptionMessage {
     const val NOT_POSITIVE_NUMBER = "[ERROR] 숫자를 입력해 주세요."
     const val NOT_UNIT_NUMBER = "[ERROR] ${Lotto.PRICE}원 단위의 양수를 입력해 주세요."
-    const val NOT_VALID_LOTTO_NUMBERS = "[ERROR] 로또 번호는 ${vv.Lotto.NUMBER_COUNT}개여야 합니다."
+    const val NOT_VALID_LOTTO_NUMBERS = "[ERROR] 로또 번호는 ${Lotto.NUMBER_COUNT}개여야 합니다."
+    const val DUPLICATE_WIN_NUMBER = "[ERROR] 중복된 숫자가 있습니다."
+    const val NOT_IN_RANGE =
+        "[ERROR] ${Lotto.MIN_NUMBER}~${Lotto.MAX_NUMBER} 범위의 숫자만 입력이 가능합니다."
 }

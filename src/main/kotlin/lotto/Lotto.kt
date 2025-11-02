@@ -10,6 +10,8 @@ class Lotto(private val numbers: List<Int>) {
 
     init {
         checkCount()
+        checkDuplicate()
+        checkRange()
     }
 
     override fun toString(): String = numbers.sorted().toString()
@@ -18,5 +20,13 @@ class Lotto(private val numbers: List<Int>) {
 
     private fun checkCount() {
         require(numbers.size == NUMBER_COUNT) { ExceptionMessage.NOT_VALID_LOTTO_NUMBERS }
+    }
+
+    private fun checkDuplicate() {
+        require(numbers.distinct().size == NUMBER_COUNT) { ExceptionMessage.DUPLICATE_WIN_NUMBER }
+    }
+
+    private fun checkRange() {
+        require(numbers.all { it in MIN_NUMBER..MAX_NUMBER }) { ExceptionMessage.NOT_IN_RANGE }
     }
 }
