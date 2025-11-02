@@ -56,14 +56,14 @@ class LottoTest {
 
     @Test
     fun `로또 번호에 중복`() {
-        val exception = assertThrows<IllegalArgumentException> {
+        assertThrows<IllegalArgumentException> {
             Lotto(listOf(1, 2, 3, 4, 5, 5))
         }
     }
 
     @Test
     fun `로또 번호가 범위를 벗어남`() {
-        val exception = assertThrows<IllegalArgumentException> {
+        assertThrows<IllegalArgumentException> {
             Lotto(listOf(1, 2, 3, 4, 5, 46))
         }
     }
