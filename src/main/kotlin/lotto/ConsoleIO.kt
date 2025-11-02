@@ -16,4 +16,11 @@ object ConsoleIO {
             println(result.exceptionOrNull()?.message + "\n")
         }
     }
+
+    fun printLottos(lottos: List<Lotto>) {
+        println("\n${lottos.size}개를 구매했습니다.")
+
+        lottos.forEach { println(it) }
+        println()
+    }
 }

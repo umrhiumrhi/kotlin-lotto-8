@@ -5,4 +5,6 @@ fun main() {
 
     val count = purchaseMoney / Lotto.PRICE
     val lottos = LottoGenerator.generate(count)
+
+    ConsoleIO.printLottos(lottos)
 }
