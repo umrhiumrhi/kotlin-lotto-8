@@ -2,4 +2,7 @@ package lotto
 
 fun main() {
     val purchaseMoney = ConsoleIO.readPurchaseMoney()
+
+    val count = purchaseMoney / Lotto.PRICE
+    val lottos = LottoGenerator.generate(count)
 }
