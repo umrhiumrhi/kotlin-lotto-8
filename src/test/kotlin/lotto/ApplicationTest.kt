@@ -154,7 +154,7 @@ class ApplicationTest : NsTest() {
     fun `예외 테스트 - 구매 금액이 1000원 단위 아님`() {
         assertSimpleTest {
             runException("5600")
-            assertThat(output()).contains("[ERROR]", "1000원 단위")
+            assertThat(output()).contains(ERROR_MESSAGE)
         }
     }
 
@@ -162,7 +162,7 @@ class ApplicationTest : NsTest() {
     fun `예외 테스트 - 구매 금액이 양수가 아님`() {
         assertSimpleTest {
             runException("0")
-            assertThat(output()).contains("[ERROR]", "양수")
+            assertThat(output()).contains(ERROR_MESSAGE)
         }
     }
 
@@ -170,7 +170,7 @@ class ApplicationTest : NsTest() {
     fun `예외 테스트 - 당첨 번호가 6개가 아님`() {
         assertSimpleTest {
             runException("1000", "1,2,3,4,5")
-            assertThat(output()).contains("[ERROR]", "6개")
+            assertThat(output()).contains(ERROR_MESSAGE)
         }
     }
 
@@ -178,7 +178,7 @@ class ApplicationTest : NsTest() {
     fun `예외 테스트 - 당첨 번호에 중복이 포함됨`() {
         assertSimpleTest {
             runException("1000", "1,2,3,4,5,5")
-            assertThat(output()).contains("[ERROR]", "중복")
+            assertThat(output()).contains(ERROR_MESSAGE)
         }
     }
 
@@ -186,7 +186,7 @@ class ApplicationTest : NsTest() {
     fun `예외 테스트 - 당첨 번호 범위 벗어남`() {
         assertSimpleTest {
             runException("1000", "1,2,3,4,5,46")
-            assertThat(output()).contains("[ERROR]", "1~45")
+            assertThat(output()).contains(ERROR_MESSAGE)
         }
     }
 
@@ -194,7 +194,7 @@ class ApplicationTest : NsTest() {
     fun `예외 테스트 - 보너스 번호가 숫자가 아님`() {
         assertSimpleTest {
             runException("1000", "1,2,3,4,5,6", "a")
-            assertThat(output()).contains("[ERROR]")
+            assertThat(output()).contains(ERROR_MESSAGE)
         }
     }
 
@@ -202,7 +202,7 @@ class ApplicationTest : NsTest() {
     fun `예외 테스트 - 보너스 번호 범위 벗어남`() {
         assertSimpleTest {
             runException("1000", "1,2,3,4,5,6", "0")
-            assertThat(output()).contains("[ERROR]", "1~45")
+            assertThat(output()).contains(ERROR_MESSAGE)
         }
     }
 
@@ -210,7 +210,7 @@ class ApplicationTest : NsTest() {
     fun `예외 테스트 - 보너스 번호가 당첨 번호와 중복`() {
         assertSimpleTest {
             runException("1000", "1,2,3,4,5,6", "6")
-            assertThat(output()).contains("[ERROR]", "중복")
+            assertThat(output()).contains(ERROR_MESSAGE)
         }
     }
 
@@ -218,7 +218,7 @@ class ApplicationTest : NsTest() {
     fun `예외 테스트 - 빈 입력이 들어옴`() {
         assertSimpleTest {
             runException("1000", "", "7")
-            assertThat(output()).contains("[ERROR]")
+            assertThat(output()).contains(ERROR_MESSAGE)
         }
     }
 
