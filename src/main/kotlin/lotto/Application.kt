@@ -7,4 +7,5 @@ fun main() {
     val lottos = LottoGenerator.generate(count)
 
     ConsoleIO.printLottos(lottos)
+    val winNumbers = ConsoleIO.readWinNumbers()
 }
